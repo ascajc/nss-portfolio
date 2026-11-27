@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Public repo: keep secrets and samples out ---
+*.pem
+*.key
+*totp*.png
+*qr*.png
+.env
+*.exe
+*.dll
+samples/
