@@ -35,8 +35,9 @@ A, availability, was hit the most. Availability means people can use a service w
 <!-- In progress -->
 
 ## References
-1. OpenLearn, The Open University
-2. Krebs on Security
-3. An After-Action Analysis of the Mirai Botnet Attacks on October 21, 2016
-4. Akamai
-5. Dyn / Oracle report (assets.ctfassets.net)
+Accessed 27/11/2026.
+1. The Open University (n.d.) *Learning from major cyber security incidents*, Case study 3: the Mirai botnet. OpenLearn. https://www.open.edu/openlearn/digital-computing/learning-major-cyber-security-incidents/content-section-4
+2. Krebs, B. (2016) *Hacked Cameras, DVRs Powered Today's Massive Internet Outage*. Krebs on Security, 21 October. https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/
+3. Antonakakis, M. et al. (2017) *Understanding the Mirai Botnet*. 26th USENIX Security Symposium. https://faculty.cc.gatech.edu/~mbailey/publications/usesec17_mirai.pdf
+4. Rapid7 (2016) *Mirai FAQ: When IoT Attacks*. Rapid7 blog, 25 October. https://www.rapid7.com/blog/post/2016/10/25/mirai-faq-when-iot-attacks/
+5. Network World (2016) *How the Dyn DDoS attack unfolded*. https://www.networkworld.com/article/956598/how-the-dyn-ddos-attack-unfolded.html
