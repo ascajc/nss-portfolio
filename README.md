@@ -10,7 +10,7 @@ This is my e-portfolio for the module's practical work. Each week has its own fo
 ## Weekly log
 | Week | Lab | What it covers | Status |
 |---|---|---|---|
-| 1 | [CIA case studies and career research](week01-cia-and-careers/) | CIA triad applied to a real incident (Dyn DDoS); skills gap against three SOC Analyst job adverts | in progress |
+| 1 | [CIA case studies and career research](week01-cia-and-careers/) | CIA triad applied to a real incident (Dyn DDoS); skills gap against three SOC Analyst job adverts | done |
 | 2 | [RSA hybrid encryption over sockets](week02-rsa-hybrid-sockets/) | Client/server in Python: AES encrypts the message, RSA protects the AES key; peer career review | in progress |
 | 3 | [Password security and 2FA](week03-passwords-hashing-totp/) | Strength checker, bcrypt hashing, salt and pepper, dictionary attack, TOTP codes, small auth system | in progress |
 | 4 | [File integrity and malware detection](week04-integrity-and-malware-detection/) | Hash baseline, change detection, signature scanner, safe worm simulation, layered defence (group) | in progress |
