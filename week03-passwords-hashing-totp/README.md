@@ -1,6 +1,6 @@
 # Week 3: Password security and 2FA
 
-**Status:** in progress (reflection to add)
+**Status:** done
 
 ## Aim
 Build a login system step by step and see why each layer matters: a password strength meter, safe password storage (hashing, salt and pepper), a second factor with TOTP, an attack on weak hashes, and finally one system that puts it all together. This follows lecture 3 on authentication and password security.
@@ -76,7 +76,20 @@ The sheet's `authenticate` only checks the password. Mine also:
 - **Keeping the secret out of a public repo.** The QR code and the secret file are both excluded by `.gitignore` (`*qr*.png`, `*totp*.png`, `*.key`). Because of the `*totp*.png` rule I named the screenshot `04-2fa-codes-match.png`, otherwise it would never have been uploaded.
 
 ## Reflection
-<!-- To add: fast hashes, stolen database (no salt / salt / salt + pepper), TOTP vs SMS, the meter's limits, what the lockout added -->
+**Fast hashes.** In my test, SHA-256 took 0.017 ms per guess, compared with 171 ms for bcrypt. That makes each SHA-256 guess about 10,000 times faster. If someone stole the hashes, they could test far more guesses in the same time [4]. This is why lecture 3 says to pick the slowest algorithm the system can afford (slide 31), and why bcrypt's work factor matters: raising it from 12 to 14 made each hash four times slower in my test, so it can keep up as hardware gets faster.
+
+**If the database was stolen.** What the attacker could do depends on how the passwords were stored [4].
+- No salt: they could hash a guess once and check it against every account. Matching hashes would also reveal which accounts shared a password. My salt demo showed this: two users with the same password had identical hashes.
+- A salt per user: they could still test guesses, but they'd have to repeat the work for each account because each user has a different salt.
+- Salt and pepper: if the secret pepper stayed outside the stolen database, they'd also need the pepper to check whether a guess was right.
+
+The pepper only helps while it's stored somewhere else. If the attacker gets the app server as well as the database, they get the environment variable too, so in a real system I'd keep it in a secrets manager or an HSM.
+
+**TOTP vs SMS.** My authenticator app generates the code on my phone. Someone who takes over my number through a SIM swap could receive my text codes, but taking over the number alone wouldn't give them my app codes [5]. TOTP still isn't phishing-proof: a fake login page can ask for the code and use it within 30 seconds. My replay check stops the same code being used twice, but only something like a passkey stops phishing completely.
+
+**What the meter misses.** My meter gave Password123! 6/6 even though it follows a predictable pattern. CorrectHorseBatteryStaple scored 4/6 despite being longer. That showed me the score measures how many rules a password passes. It can miss how easily someone could guess a familiar word or phrase. To improve it I would check passwords against a breached-password list such as Have I Been Pwned, and score length more than character types, as NIST SP 800-63B recommends [6].
+
+**Lockout.** Locking the account after three failed attempts limited repeated guesses through the login page. The downside is that three typing mistakes could lock me out, and someone else could deliberately trigger the lockout on my account. It only protects the login page. Someone testing stolen hashes offline never triggers it. A better option would be a delay that grows after each failure, with limits per IP address, so an attacker can't lock out real users so easily. That's also why slow hashing and lockout work together: lockout protects the login page and bcrypt protects the stolen hashes.
 
 ## References
 Accessed 28/11/2026.
@@ -84,3 +97,5 @@ Accessed 28/11/2026.
 2. PyOTP documentation. https://pyauth.github.io/pyotp/
 3. M'Raihi, D. et al. (2011) *RFC 6238: TOTP: Time-Based One-Time Password Algorithm*. https://datatracker.ietf.org/doc/html/rfc6238
 4. OWASP, *Password Storage Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+5. OWASP, *Multifactor Authentication Cheat Sheet*. https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
+6. NIST (2017) *SP 800-63B: Digital Identity Guidelines, Authentication and Lifecycle Management*. https://pages.nist.gov/800-63-3/sp800-63b.html
