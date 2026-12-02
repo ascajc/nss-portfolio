@@ -13,7 +13,7 @@ This is my e-portfolio for the module's practical work. Each week has its own fo
 | 1 | [CIA case studies and career research](week01-cia-and-careers/) | CIA triad applied to a real incident (Dyn DDoS); skills gap against three SOC Analyst job adverts | done |
 | 2 | [RSA hybrid encryption over sockets](week02-rsa-hybrid-sockets/) | Client/server in Python: AES encrypts the message, RSA protects the AES key; peer career review | done |
 | 3 | [Password security and 2FA](week03-passwords-hashing-totp/) | Strength checker, bcrypt hashing, salt and pepper, dictionary attack, TOTP codes, small auth system | done |
-| 4 | [File integrity and malware detection](week04-integrity-and-malware-detection/) | Hash baseline, change detection, signature scanner, safe worm simulation, layered defence (group) | in progress |
+| 4 | [File integrity and malware detection](week04-integrity-and-malware-detection/) | Hash baseline, change detection, signature scanner, safe worm simulation, layered defence | done |
 | 5 | [Web vulnerability scanning](week05-wapiti-web-scanning/) | Wapiti scan of a permitted practice site; each finding explained with its fix | in progress |
 | 6 | [Static malware triage](week06-static-malware-triage/) | Hashes, strings, PE headers and imports, YARA rules, without running the file | in progress |
 | 7 | [Recon and port scanning](week07-recon-and-port-scanning/) | WHOIS-style lookup, HTTP header recon, own socket port scanner compared with python-nmap | in progress |

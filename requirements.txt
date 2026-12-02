@@ -1,1 +1,8 @@
 cryptography>=46
+bcrypt
+pyotp
+qrcode
+pillow
+numpy
+matplotlib
+psutil
