@@ -36,13 +36,19 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
     """Normal web server; logs one line per request in my own format."""
     service = "web:8000"
 
-    def log_message(self, fmt, *args):
+    def log_request(self, code="-", size="-"):
+        # One line per request, with the status code the scanner got back.
         # Scanners send half-finished or non-HTTP requests, so the request
         # line may be missing; log whatever arrived instead of crashing.
         request = getattr(self, "requestline", "") or "(no valid HTTP request)"
         # Version probes contain binary bytes; show them as dots so the log stays readable.
         safe = "".join(c if " " <= c <= "~" else "." for c in request[:60])
-        log(self.service, self.client_address, safe)
+        log(self.service, self.client_address, f"{safe}  -> {getattr(code, 'value', code)}")
+
+    def log_error(self, fmt, *args):
+        # The library calls this AND log_request for every error reply (404, 400...),
+        # which printed each scanner probe twice. log_request already covers it.
+        pass
 
 
 class HiddenServerHandler(QuietHandler):
