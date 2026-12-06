@@ -4,6 +4,8 @@ NSS weekly lab log: RSA/AES hybrid encryption, password hashing and TOTP, integr
 
 Module: Network and System Security (IS53077A), Goldsmiths, University of London, 2026-27.
 
+GitHub repository (same content, with the full commit history): https://github.com/ascajc/nss-portfolio
+
 ## About
 This is my e-portfolio for the module's practical work. Each week has its own folder with the code I wrote, screenshots of it running, and a write-up covering what I did, how the technique works, what went wrong, and what it means for security.
 
